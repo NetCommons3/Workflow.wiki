@@ -97,7 +97,7 @@
 ### 権限チェック
 
 #### WorkflowBehavior::canReadWorkflowContent()
-・・・コンテンツの閲覧権限チェック
+コンテンツの閲覧権限チェック
 
 （使い方 例）
 
@@ -118,7 +118,7 @@
 
 
 #### WorkflowBehavior::canEditWorkflowContent()
-・・・コンテンツの編集権限チェック
+コンテンツの編集権限チェック
 
 （使い方 例）
 
@@ -142,7 +142,7 @@
 
 
 #### WorkflowBehavior::canDeleteWorkflowContent()
-・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方 例）
 
@@ -167,19 +167,63 @@
 
 ## ヘルパ
 
+### 利用方法
+
+	public $helpers = array(
+		'Workflow.Workflow',
+	);
+
 ### ボタン群（WorkflowHelper::buttons()）
 
 （使い方　例）
 
+	<?php echo $this->Workflow->buttons('FaqQuestion.status'); ?>
 
-### コメントリスト（WorkflowHelper::comments()）
+
+### 承認コメントリスト（WorkflowHelper::comments()）
 
 （使い方　例）
+
+１．CommentBehaviorの設定
+
+	public $actsAs = array(
+		'Comments.Comment',
+	);
+
+２．Controllerでデータ取得
+
+	$comments = $this->FaqQuestion->getCommentsByContentKey($this->request->data['FaqQuestion']['key']);
+	$this->set('comments', $comments);
+
+３．Viewファイルの指定
+
+	<?php echo $this->Workflow->comments(); ?>
 
 
 ### コメント入力欄（WorkflowHelper::inputComment()）
 
 （使い方　例）
+
+１．CommentBehaviorの設定
+
+	public $actsAs = array(
+		'Comments.Comment',
+	);
+
+２．Viewファイルの指定
+
+	<?php echo $this->Workflow->inputComment('FaqQuestion.status'); ?>
+
+３．登録処理
+
+	CommentBehavior::beforeValidate()で入力チェックをし、CommentBehavior::afterSave()で登録する
+
+４．keyフィールドがテーブルに必要
+
+５．$this->reqest->data['Block']['key']が必須となる
+
+	<?php echo $this->Form->hidden('Block.key'); ?>
+
 
 ### ステータスラベル（WorkflowHelper::label()）
 
@@ -199,5 +243,4 @@
 ・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方　例）
-
 
