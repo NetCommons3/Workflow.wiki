@@ -96,7 +96,8 @@
 
 ### 権限チェック
 
-#### WorkflowBehavior::canReadWorkflowContent()・・・コンテンツの閲覧権限チェック
+#### WorkflowBehavior::canReadWorkflowContent()
+・・・コンテンツの閲覧権限チェック
 
 （使い方 例）
 
@@ -105,7 +106,8 @@
 		return false;
 	}
 
-#### WorkflowBehavior::canCreateWorkflowContent()・・・コンテンツの作成権限チェック
+#### WorkflowBehavior::canCreateWorkflowContent()
+・・・コンテンツの作成権限チェック
 
 （使い方 例）
 
@@ -115,7 +117,8 @@
 	}
 
 
-#### WorkflowBehavior::canEditWorkflowContent()・・・コンテンツの編集権限チェック
+#### WorkflowBehavior::canEditWorkflowContent()
+・・・コンテンツの編集権限チェック
 
 （使い方 例）
 
@@ -138,7 +141,8 @@
 	}
 
 
-#### WorkflowBehavior::canDeleteWorkflowContent()・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+#### WorkflowBehavior::canDeleteWorkflowContent()
+・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方 例）
 
@@ -185,12 +189,14 @@
 
 （使い方　例）
 
-#### WorkflowHelper::canEdit()・・・コンテンツの編集権限チェック
+#### WorkflowHelper::canEdit()
+・・・コンテンツの編集権限チェック
 
 （使い方　例）
 
 
-#### WorkflowHelper::canDelete()・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+#### WorkflowHelper::canDelete()
+・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方　例）
 
