@@ -1,19 +1,18 @@
-### Workflowプラグインのガイドライン
+## Workflowプラグインのガイドライン
 
 ワークフローに関連するプラグイン。
 
-### コンポーネント
+## コンポーネント
 
 コンテンツのワークフロー関連で使用するコンポーネント。
 
-#### 定数
-
+### 定数
 	const STATUS_PUBLISHED = '1';
 	const STATUS_APPROVED = '2';
 	const STATUS_IN_DRAFT = '3';
 	const STATUS_DISAPPROVED = '4';
 
-#### WorkflowComponent::parseStatus()
+### WorkflowComponent::parseStatus()
 
 登録アクションでリクエストパラメータ（request->data）からステータスをパースするメソッド
 
@@ -38,7 +37,7 @@
 	}
 
 
-#### WorkflowComponent::getBlockRolePermissions()
+### WorkflowComponent::getBlockRolePermissions()
 
 ブロックのパーミッションを取得するメソッド。主にブロックの権限設定で使用する
 
@@ -59,7 +58,8 @@
 	);
 
 ### コンテンツの取得（WorkflowBehavior::getWorkflowContents()）
-（例）
+
+（使い方 例）
 
 	$conditions = array(
 		'FaqQuestion.faq_id' => $this->viewVars['faq']['id'],
@@ -67,7 +67,6 @@
 	if (isset($this->params['named']['category_id'])) {
 		$conditions['FaqQuestion.category_id'] = $this->params['named']['category_id'];
 	}
-	//取得
 	$faqQuestions = $this->FaqQuestion->getWorkflowContents('all', array(
 		'recursive' => 0,
 		'conditions' => $conditions
@@ -77,6 +76,8 @@
 ### 条件の取得（WorkflowBehavior::getWorkflowConditions()）
 
 権限によって、コンテンツの閲覧できる条件（conditionsのみ）を取得する
+
+（使い方 例）
 
 	$query['conditions'] = $this->BbsArticle->getWorkflowConditions(array(
 		'BbsArticleTree.parent_id' => null,
@@ -95,9 +96,102 @@
 
 ### 権限チェック
 
-* WorkflowBehavior::canReadWorkflowContent()<br>・・・コンテンツの閲覧権限チェック
-* WorkflowBehavior::canCreateWorkflowContent()<br>・・・コンテンツの作成権限チェック
-* WorkflowBehavior::canEditWorkflowContent()<br>・・・コンテンツの編集権限チェック
-* WorkflowBehavior::canDeleteWorkflowContent()<br>・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+#### WorkflowBehavior::canReadWorkflowContent()・・・コンテンツの閲覧権限チェック
+
+（使い方 例）
+
+	if (! $this->FaqQuestion->canReadWorkflowContent()) {
+		$this->throwBadRequest();
+		return false;
+	}
+
+#### WorkflowBehavior::canCreateWorkflowContent()・・・コンテンツの作成権限チェック
+
+（使い方 例）
+
+	if (! $this->FaqQuestion->canCreateWorkflowContent()) {
+		$this->throwBadRequest();
+		return false;
+	}
+
+
+#### WorkflowBehavior::canEditWorkflowContent()・・・コンテンツの編集権限チェック
+
+（使い方 例）
+
+１．データ取得
+
+	$faqQuestion = $this->FaqQuestion->getWorkflowContents('first', array(
+		'recursive' => 0,
+		'conditions' => array(
+			$this->FaqQuestion->alias . '.faq_id' => $this->viewVars['faq']['id'],
+			$this->FaqQuestion->alias . '.key' => $faqQuestionKey
+		)
+	));
+
+
+２．権限チェック
+
+	if (! $this->FaqQuestion->canEditWorkflowContent($faqQuestion)) {
+		$this->throwBadRequest();
+		return false;
+	}
+
+
+#### WorkflowBehavior::canDeleteWorkflowContent()・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+
+（使い方 例）
+
+１．データ取得
+
+	$faqQuestion = $this->FaqQuestion->getWorkflowContents('first', array(
+		'recursive' => -1,
+		'conditions' => array(
+			$this->FaqQuestion->alias . '.faq_id' => $this->data['FaqQuestion']['faq_id'],
+			$this->FaqQuestion->alias . '.key' => $this->data['FaqQuestion']['key']
+		)
+	));
+
+
+２．権限チェック
+
+	if (! $this->FaqQuestion->canDeleteWorkflowContent($faqQuestion)) {
+		$this->throwBadRequest();
+		return false;
+	}
+
 
 ## ヘルパ
+
+### ボタン群（WorkflowHelper::buttons()）
+
+（使い方　例）
+
+
+### コメントリスト（WorkflowHelper::comments()）
+
+（使い方　例）
+
+
+### コメント入力欄（WorkflowHelper::inputComment()）
+
+（使い方　例）
+
+### ステータスラベル（WorkflowHelper::label()）
+
+（使い方　例）
+
+### 権限チェック
+
+（使い方　例）
+
+#### WorkflowHelper::canEdit()・・・コンテンツの編集権限チェック
+
+（使い方　例）
+
+
+#### WorkflowHelper::canDelete()・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+
+（使い方　例）
+
+
