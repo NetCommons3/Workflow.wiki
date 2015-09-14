@@ -22,7 +22,7 @@
 		$data = $this->data;
 		$data['Announcement']['status'] = $this->Workflow->parseStatus();
 		unset($data['Announcement']['id']);
-
+	
 		if ($this->Announcement->saveAnnouncement($data)) {
 			$this->redirect(NetCommonsUrl::backToPageUrl());
 			return;
