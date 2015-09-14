@@ -28,7 +28,7 @@
 			return;
 		}
 		$this->NetCommons->handleValidationError($this->Announcement->validationErrors);
-
+	
 	} else {
 		if (! $this->request->data = $this->Announcement->getAnnouncement()) {
 			$this->request->data = $this->Announcement->createAll();
@@ -51,6 +51,45 @@
 
 ### ビヘイビア
 
+#### 利用方法
+
+	public $actsAs = array(
+		'Workflow.Workflow',
+	);
+
+#### コンテンツの取得（WorkflowBehavior::getWorkflowContents()）
+（例）
+
+	$conditions = array(
+		'FaqQuestion.faq_id' => $this->viewVars['faq']['id'],
+	);
+	if (isset($this->params['named']['category_id'])) {
+		$conditions['FaqQuestion.category_id'] = $this->params['named']['category_id'];
+	}
+	//取得
+	$faqQuestions = $this->FaqQuestion->getWorkflowContents('all', array(
+		'recursive' => 0,
+		'conditions' => $conditions
+	));
+
+
+#### 条件の取得（WorkflowBehavior::getWorkflowConditions()）
+
+権限によって、コンテンツの閲覧できる条件（conditionsのみ）を取得する
+
+	$query['conditions'] = $this->BbsArticle->getWorkflowConditions(array(
+		'BbsArticleTree.parent_id' => null,
+		'BbsArticle.bbs_id' => $this->viewVars['bbs']['id'],
+	));
+
+
+#### 登録時のバリデーション（WorkflowBehavior::beforeValidate()）
+
+コンテンツのステータスに関するバリデーションを設定する。各Model側では何もする必要はない。
+
+#### コンテンツの登録（WorkflowBehavior::beforeSave()）
+
+ビヘイビアを設定したModelに対して、ワークフロー関連のフィールドのデータを更新する。各Model側では何もする必要はない。
 
 
 ### ヘルパ
