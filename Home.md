@@ -6,14 +6,14 @@
 
 コンテンツのワークフロー関連で使用するコンポーネント。
 
-### 定数
+#### 定数
 
 	const STATUS_PUBLISHED = '1';
 	const STATUS_APPROVED = '2';
 	const STATUS_IN_DRAFT = '3';
 	const STATUS_DISAPPROVED = '4';
 
-### WorkflowComponent::parseStatus()
+#### WorkflowComponent::parseStatus()
 
 登録アクションでリクエストパラメータ（request->data）からステータスをパースするメソッド
 
@@ -38,7 +38,7 @@
 	}
 
 
-### WorkflowComponent::getBlockRolePermissions()
+#### WorkflowComponent::getBlockRolePermissions()
 
 ブロックのパーミッションを取得するメソッド。主にブロックの権限設定で使用する
 
@@ -49,8 +49,6 @@
 
 上記以外は、[Workflow/Controller/Component/WorkflowComponent.php](https://github.com/NetCommons3/Workflow/blob/master/Controller/Component/WorkflowComponent.php)を参照して下さい。
 
-
-***
 
 ## ビヘイビア
 
