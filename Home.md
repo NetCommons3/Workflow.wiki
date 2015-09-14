@@ -107,7 +107,7 @@
 	}
 
 #### WorkflowBehavior::canCreateWorkflowContent()
-・・・コンテンツの作成権限チェック
+コンテンツの作成権限チェック
 
 （使い方 例）
 
@@ -204,21 +204,21 @@
 
 （使い方　例）
 
-１．CommentBehaviorの設定
+１．テーブルにkeyフィールドが必要
+
+２．CommentBehaviorの設定
 
 	public $actsAs = array(
 		'Comments.Comment',
 	);
 
-２．Viewファイルの指定
+３．Viewファイルの指定
 
 	<?php echo $this->Workflow->inputComment('FaqQuestion.status'); ?>
 
-３．登録処理
+４．登録処理
 
 	CommentBehavior::beforeValidate()で入力チェックをし、CommentBehavior::afterSave()で登録する
-
-４．keyフィールドがテーブルに必要
 
 ５．$this->reqest->data['Block']['key']が必須となる
 
@@ -229,18 +229,33 @@
 
 （使い方　例）
 
+	<?php echo $this->Workflow->label($faqQuestion['FaqQuestion']['status']); ?>
+
+
 ### 権限チェック
 
-（使い方　例）
-
 #### WorkflowHelper::canEdit()
-・・・コンテンツの編集権限チェック
+コンテンツの編集権限チェック
 
 （使い方　例）
+
+	<?php if ($this->Workflow->canEdit('FaqQuestion', $faqQuestion)) : ?>
+		<div class="text-right">
+			<?php echo $this->Button->editLink('', array('key' => $faqQuestion['FaqQuestion']['key']), array(
+					'tooltip' => true,
+					'iconSize' => 'btn-xs'
+				)); ?>
+		</div>
+	<?php endif; ?>
 
 
 #### WorkflowHelper::canDelete()
-・・・コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
+コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方　例）
 
+	<?php if ($this->request->params['action'] === 'edit' && $this->Workflow->canDelete('FaqQuestion', $this->data)) : ?>
+		<div class="panel-footer text-right">
+			<?php echo $this->element('FaqQuestions/delete_form'); ?>
+		</div>
+	<?php endif; ?>
