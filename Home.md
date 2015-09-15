@@ -57,7 +57,7 @@
 		'Workflow.Workflow',
 	);
 
-#### _コンテンツの取得_（WorkflowBehavior::getWorkflowContents()）
+#### _コンテンツの取得　WorkflowBehavior::getWorkflowContents()_
 
 （使い方 例）
 
@@ -73,7 +73,7 @@
 	));
 
 
-#### _条件の取得_（WorkflowBehavior::getWorkflowConditions()）
+#### _条件の取得　WorkflowBehavior::getWorkflowConditions()_
 
 権限によって、コンテンツの閲覧できる条件（conditionsのみ）を取得する
 
@@ -85,12 +85,12 @@
 	));
 
 
-#### _登録時のバリデーション_（WorkflowBehavior::beforeValidate()）
+#### _登録時のバリデーション　WorkflowBehavior::beforeValidate()_
 
 コンテンツのステータスに関するバリデーションを設定する。各プラグインは何もする必要はない。
 
 
-#### _コンテンツの登録_（WorkflowBehavior::beforeSave()）
+#### _コンテンツの登録　WorkflowBehavior::beforeSave()_
 
 ビヘイビアを設定したModelに対して、ワークフロー関連のフィールドのデータを更新する。各プラグインは何もする必要はない。
 
