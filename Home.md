@@ -6,13 +6,13 @@
 
 コンテンツのワークフロー関連で使用するコンポーネント。
 
-#### _定数_
+#### 定数
 	const STATUS_PUBLISHED = '1';
 	const STATUS_APPROVED = '2';
 	const STATUS_IN_DRAFT = '3';
 	const STATUS_DISAPPROVED = '4';
 
-#### _WorkflowComponent::parseStatus()_
+#### WorkflowComponent::parseStatus()
 
 登録アクションでリクエストパラメータ（request->data）からステータスをパースするメソッド
 
@@ -37,27 +37,27 @@
 	}
 
 
-#### _WorkflowComponent::getBlockRolePermissions()_
+#### WorkflowComponent::getBlockRolePermissions()
 
 ブロックのパーミッションを取得するメソッド。主にブロックの権限設定で使用する
 
 後で、リンク張る
 
 
-#### _その他_
+#### その他
 
 上記以外は、[Workflow/Controller/Component/WorkflowComponent.php](https://github.com/NetCommons3/Workflow/blob/master/Controller/Component/WorkflowComponent.php)を参照して下さい。
 
 
 ### <u>ビヘイビア</u>
 
-#### _利用方法_
+#### 利用方法
 
 	public $actsAs = array(
 		'Workflow.Workflow',
 	);
 
-#### _コンテンツの取得　WorkflowBehavior::getWorkflowContents()_
+#### コンテンツの取得　WorkflowBehavior::getWorkflowContents()
 
 （使い方 例）
 
@@ -73,7 +73,7 @@
 	));
 
 
-#### _条件の取得　WorkflowBehavior::getWorkflowConditions()_
+#### 条件の取得　WorkflowBehavior::getWorkflowConditions()
 
 権限によって、コンテンツの閲覧できる条件（conditionsのみ）を取得する
 
@@ -85,16 +85,16 @@
 	));
 
 
-#### _登録時のバリデーション　WorkflowBehavior::beforeValidate()_
+#### 登録時のバリデーション　WorkflowBehavior::beforeValidate()
 
 コンテンツのステータスに関するバリデーションを設定する。各プラグインは何もする必要はない。
 
 
-#### _コンテンツの登録　WorkflowBehavior::beforeSave()_
+#### コンテンツの登録　WorkflowBehavior::beforeSave()
 
 ビヘイビアを設定したModelに対して、ワークフロー関連のフィールドのデータを更新する。各プラグインは何もする必要はない。
 
-#### _権限チェック_
+#### 権限チェック
 
 ##### WorkflowBehavior::canReadWorkflowContent()
 コンテンツの閲覧権限チェック
@@ -167,20 +167,20 @@
 
 ### <u>ヘルパー</u>
 
-#### _利用方法_
+#### 利用方法
 
 	public $helpers = array(
 		'Workflow.Workflow',
 	);
 
-#### _ボタン群の表示_（WorkflowHelper::buttons()）
+#### ボタン群の表示　WorkflowHelper::buttons()
 
 （使い方　例）
 
 	<?php echo $this->Workflow->buttons('FaqQuestion.status'); ?>
 
 
-#### _承認コメントリストの表示_（WorkflowHelper::comments()）
+#### 承認コメントリストの表示　WorkflowHelper::comments()
 
 （使い方　例）
 
@@ -200,7 +200,7 @@
 	<?php echo $this->Workflow->comments(); ?>
 
 
-#### _コメント入力欄の表示_（WorkflowHelper::inputComment()）
+#### コメント入力欄の表示　WorkflowHelper::inputComment()
 
 （使い方　例）
 
@@ -225,14 +225,14 @@
 	<?php echo $this->Form->hidden('Block.key'); ?>
 
 
-#### _ステータスラベルの表示_（WorkflowHelper::label()）
+#### ステータスラベルの表示　WorkflowHelper::label()
 
 （使い方　例）
 
 	<?php echo $this->Workflow->label($faqQuestion['FaqQuestion']['status']); ?>
 
 
-#### _権限チェック_
+#### 権限チェック
 
 ##### WorkflowHelper::canEdit()
 コンテンツの編集権限チェック
