@@ -2,17 +2,17 @@
 
 ワークフローに関連するプラグイン。
 
-## コンポーネント
+### <u>コンポーネント</u>
 
 コンテンツのワークフロー関連で使用するコンポーネント。
 
-### 定数
+#### _定数_
 	const STATUS_PUBLISHED = '1';
 	const STATUS_APPROVED = '2';
 	const STATUS_IN_DRAFT = '3';
 	const STATUS_DISAPPROVED = '4';
 
-### WorkflowComponent::parseStatus()
+#### _WorkflowComponent::parseStatus()_
 
 登録アクションでリクエストパラメータ（request->data）からステータスをパースするメソッド
 
@@ -37,27 +37,27 @@
 	}
 
 
-### WorkflowComponent::getBlockRolePermissions()
+#### _WorkflowComponent::getBlockRolePermissions()_
 
 ブロックのパーミッションを取得するメソッド。主にブロックの権限設定で使用する
 
 後で、リンク張る
 
 
-### その他
+#### _その他_
 
 上記以外は、[Workflow/Controller/Component/WorkflowComponent.php](https://github.com/NetCommons3/Workflow/blob/master/Controller/Component/WorkflowComponent.php)を参照して下さい。
 
 
-## ビヘイビア
+### <u>ビヘイビア</u>
 
-### 利用方法
+#### _利用方法_
 
 	public $actsAs = array(
 		'Workflow.Workflow',
 	);
 
-### コンテンツの取得（WorkflowBehavior::getWorkflowContents()）
+#### _コンテンツの取得_（WorkflowBehavior::getWorkflowContents()）
 
 （使い方 例）
 
@@ -73,7 +73,7 @@
 	));
 
 
-### 条件の取得（WorkflowBehavior::getWorkflowConditions()）
+#### _条件の取得_（WorkflowBehavior::getWorkflowConditions()）
 
 権限によって、コンテンツの閲覧できる条件（conditionsのみ）を取得する
 
@@ -85,18 +85,18 @@
 	));
 
 
-### 登録時のバリデーション（WorkflowBehavior::beforeValidate()）
+#### _登録時のバリデーション_（WorkflowBehavior::beforeValidate()）
 
 コンテンツのステータスに関するバリデーションを設定する。各プラグインは何もする必要はない。
 
 
-### コンテンツの登録（WorkflowBehavior::beforeSave()）
+#### _コンテンツの登録_（WorkflowBehavior::beforeSave()）
 
 ビヘイビアを設定したModelに対して、ワークフロー関連のフィールドのデータを更新する。各プラグインは何もする必要はない。
 
-### 権限チェック
+#### _権限チェック_
 
-#### WorkflowBehavior::canReadWorkflowContent()
+##### WorkflowBehavior::canReadWorkflowContent()
 コンテンツの閲覧権限チェック
 
 （使い方 例）
@@ -106,7 +106,7 @@
 		return false;
 	}
 
-#### WorkflowBehavior::canCreateWorkflowContent()
+##### WorkflowBehavior::canCreateWorkflowContent()
 コンテンツの作成権限チェック
 
 （使い方 例）
@@ -117,7 +117,7 @@
 	}
 
 
-#### WorkflowBehavior::canEditWorkflowContent()
+##### WorkflowBehavior::canEditWorkflowContent()
 コンテンツの編集権限チェック
 
 （使い方 例）
@@ -141,7 +141,7 @@
 	}
 
 
-#### WorkflowBehavior::canDeleteWorkflowContent()
+##### WorkflowBehavior::canDeleteWorkflowContent()
 コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方 例）
@@ -165,22 +165,22 @@
 	}
 
 
-## ヘルパ
+### <u>ヘルパ</u>
 
-### 利用方法
+#### _利用方法_
 
 	public $helpers = array(
 		'Workflow.Workflow',
 	);
 
-### ボタン群（WorkflowHelper::buttons()）
+#### _ボタン群の表示_（WorkflowHelper::buttons()）
 
 （使い方　例）
 
 	<?php echo $this->Workflow->buttons('FaqQuestion.status'); ?>
 
 
-### 承認コメントリスト（WorkflowHelper::comments()）
+#### _承認コメントリストの表示_（WorkflowHelper::comments()）
 
 （使い方　例）
 
@@ -200,7 +200,7 @@
 	<?php echo $this->Workflow->comments(); ?>
 
 
-### コメント入力欄（WorkflowHelper::inputComment()）
+#### _コメント入力欄の表示_（WorkflowHelper::inputComment()）
 
 （使い方　例）
 
@@ -225,16 +225,16 @@
 	<?php echo $this->Form->hidden('Block.key'); ?>
 
 
-### ステータスラベル（WorkflowHelper::label()）
+#### _ステータスラベルの表示_（WorkflowHelper::label()）
 
 （使い方　例）
 
 	<?php echo $this->Workflow->label($faqQuestion['FaqQuestion']['status']); ?>
 
 
-### 権限チェック
+#### _権限チェック_
 
-#### WorkflowHelper::canEdit()
+##### WorkflowHelper::canEdit()
 コンテンツの編集権限チェック
 
 （使い方　例）
@@ -249,7 +249,7 @@
 	<?php endif; ?>
 
 
-#### WorkflowHelper::canDelete()
+##### WorkflowHelper::canDelete()
 コンテンツの削除権限チェック（※一度でも公開した場合は、公開権限があるユーザのみ削除可能とする）
 
 （使い方　例）
