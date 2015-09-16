@@ -41,7 +41,7 @@
 
 ブロックのパーミッションを取得するメソッド。主にブロックの権限設定で使用する
 
-後で、リンク張る
+[Blocksプラグインの権限設定](https://github.com/NetCommons3/Blocks/wiki#%E6%A8%A9%E9%99%90%E8%A8%AD%E5%AE%9A)
 
 
 #### その他
