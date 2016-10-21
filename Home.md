@@ -183,10 +183,10 @@
 
 （使い方　例）
 
-１．CommentBehaviorの設定
+１．WorkflowCommentBehaviorの設定
 
 	public $actsAs = array(
-		'Comments.Comment',
+		'Workflow.WorkflowComment',
 	);
 
 ２．Controllerでデータ取得
