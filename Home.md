@@ -205,10 +205,10 @@
 
 １．テーブルにkeyフィールドが必要
 
-２．CommentBehaviorの設定
+２．WorkflowCommentBehaviorの設定
 
 	public $actsAs = array(
-		'Comments.Comment',
+		'Workflow.WorkflowComment',
 	);
 
 ３．Viewファイルの指定
@@ -217,7 +217,7 @@
 
 ４．登録処理
 
-	CommentBehavior::beforeValidate()で入力チェックをし、CommentBehavior::afterSave()で登録する
+	WorkflowCommentBehavior::beforeValidate()で入力チェックをし、WorkflowCommentBehavior::afterSave()で登録する
 
 ５．$this->reqest->data['Block']['key']が必須となる
 
